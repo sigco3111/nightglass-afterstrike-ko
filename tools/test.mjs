@@ -7,6 +7,7 @@ import { synth as originalSynth } from 'nightglass-afterstrike/synth'
 import { catalog as collectionIII } from 'nightglass-afterstrike/iii'
 import * as portableII from '../dist/afterstrike-ii.mjs'
 import * as portableIII from '../dist/afterstrike-iii.mjs'
+import { attackLabel } from '../source/ko.mjs'
 import shaders from '../source/fx/shaders.mjs'
 import stage from '../source/stage/shaders.mjs'
 import shadersIII from '../source/iii/fx/shaders.mjs'
@@ -40,11 +41,19 @@ for (const kit of [portableII, portableIII]) {
   }
 }
 const demo = readFileSync('dist/index.html', 'utf8')
-for (const file of ['LICENSE', 'docs/Three-LICENSE.txt']) {
+for (const file of ['LICENSE', 'docs/Three-LICENSE.txt', 'source/fonts/OFL.txt']) {
   assert.ok(demo.includes(readFileSync(file, 'utf8').trim()))
 }
 assert.doesNotMatch(demo, /<script [^>]*src=|<link [^>]*href=|data:video\/|<video\b|<audio\b/)
 assert.doesNotMatch(demo, /{{[a-zA-Z]+}}|<img [^>]*src=["']https?:/)
+assert.match(demo, /<html lang="ko">/)
+assert.match(demo, /data:font\/woff2;base64,/)
+for (const { id } of [...catalog, ...collectionIII]) {
+  const labels = attackLabel(id)
+  assert.equal(labels.length, 2)
+  for (const label of labels) assert.match(label, /[가-힣]/)
+}
+for (const { id } of collectionIII) assert.ok(demo.includes(`${attackLabel(id)[0]} 재생`))
 assert.equal(demo.match(/data:image\/jpeg;base64,/g)?.length, collectionIII.length)
 for (const set of ['ii', 'iii']) {
   assert.ok(demo.includes('<template id="' + set + '">'))

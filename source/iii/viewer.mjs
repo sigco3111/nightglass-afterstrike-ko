@@ -3,6 +3,7 @@ import { mark } from './icons.mjs'
 import { orbitControls } from './camera.mjs'
 import { soundBank } from './fx/audio.mjs'
 import { catalog } from './fx/index.mjs'
+import { attackLabel } from '../ko.mjs'
 
 const get = (id) => document.getElementById(id)
 const canvas = document.querySelector('canvas')
@@ -17,7 +18,7 @@ try {
   start()
 } catch (error) {
   console.error(error)
-  problem('The 3D viewer needs WebGL 2. Check hardware acceleration and reload.')
+  problem('3D 뷰어에는 WebGL 2가 필요합니다. 하드웨어 가속을 확인한 뒤 새로고침해 주세요.')
 }
 
 function start() {
@@ -88,23 +89,24 @@ function start() {
   function transport() {
     const on = playing || pending
     icon('play', on ? 'pause' : 'play')
-    const action = on ? 'Pause' : 'Play'
-    get('play').title = action + ' (Space)'
+    const action = on ? '일시정지' : '재생'
+    get('play').title = action + ' (스페이스)'
     get('play').setAttribute('aria-label', action)
     get('all').classList.toggle('on', sequence)
-    get('all').querySelector('span').textContent = sequence ? 'Stop all' : 'Play all'
-    get('all').title = sequence ? 'Stop the sequence (A)' : 'Play all five attacks in order (A)'
+    get('all').querySelector('span').textContent = sequence ? '전체 재생 중지' : '전체 재생'
+    get('all').title = sequence ? '전체 재생 중지 (A)' : '이펙트 5개 순서대로 재생 (A)'
     icon('all', sequence ? 'pause' : 'reel')
     icon('sound', sound ? 'sound' : 'muted')
     pressed(get('sound'), sound)
-    get('sound').title = sound ? 'Mute (M)' : 'Unmute (M)'
+    get('sound').title = sound ? '음소거 (M)' : '소리 켜기 (M)'
     pressed(get('loop'), loop)
     get('speed').textContent = rate + '×'
     for (const [i, button] of [...get('rates').children].entries()) pressed(button, rates[i] === rate)
   }
   function label() {
-    get('title').textContent = spec.title
-    get('place').textContent = spec.level
+    const [title, place] = attackLabel(spec.id)
+    get('title').textContent = title
+    get('place').textContent = place
     get('serial').textContent = String(spec.index + 1).padStart(2, '0')
     get('length').textContent = spec.duration.toFixed(2)
     seek.max = spec.duration
@@ -122,7 +124,7 @@ function start() {
     get('position').textContent = time.toFixed(2)
     seek.value = time
     seek.style.setProperty('--at', (100 * time) / spec.duration + '%')
-    seek.setAttribute('aria-valuetext', time.toFixed(2) + ' seconds')
+    seek.setAttribute('aria-valuetext', time.toFixed(2) + '초')
   }
   function paint() {
     clearTimeout(qualityFrame)
@@ -240,7 +242,7 @@ function start() {
       } catch {
         if (turn !== playToken) return
         sound = false
-        notify('Audio unavailable. Playing silently.')
+        notify('소리를 사용할 수 없어 무음으로 재생합니다.')
       }
     }
     if (turn !== playToken) return
@@ -294,7 +296,7 @@ function start() {
   }
   function mute() {
     if (!context) {
-      notify('Web Audio is unavailable.')
+      notify('이 브라우저에서는 Web Audio를 사용할 수 없습니다.')
       return
     }
     const running = playing || pending
@@ -348,7 +350,7 @@ function start() {
       else if (document.fullscreenEnabled) await document.documentElement.requestFullscreen()
       else hide()
     } catch {
-      notify('Full screen is unavailable here.')
+      notify('여기서는 전체 화면을 사용할 수 없습니다.')
     }
   }
   function restore() {
@@ -457,7 +459,7 @@ function start() {
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault()
     halt()
-    problem('Graphics interrupted. Waiting for the GPU to recover.')
+    problem('그래픽 처리가 중단되었습니다. GPU가 복구되기를 기다리는 중입니다.')
   })
   canvas.addEventListener('webglcontextrestored', () => location.reload())
   window.addEventListener('pagehide', (event) => {
