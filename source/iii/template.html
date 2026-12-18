@@ -1,142 +1,142 @@
 <main>
-  <section id="stage" aria-label="Attack preview">
+  <section id="stage" aria-label="이펙트 미리보기">
     <div id="world">
       <canvas
         tabindex="0"
-        aria-label="3D attack. Click to cast. Drag to orbit. Scroll to zoom."
+        aria-label="3D 이펙트. 누르면 재생됩니다. 드래그로 시점을 돌리고, 스크롤로 확대·축소할 수 있습니다."
       ></canvas>
     </div>
     <header>
       <div class="collection"></div>
-      <nav id="views" aria-label="View">
-        <button data-view="scene" aria-pressed="true" title="Show the complete scene">
-          <i data-icon="scene"></i>Scene
+      <nav id="views" aria-label="보기 방식">
+        <button data-view="scene" aria-pressed="true" title="전체 장면 표시">
+          <i data-icon="scene"></i>장면
         </button>
-        <button data-view="solo" aria-pressed="false" title="Hide the level (I)">
-          <i data-icon="cube"></i>Isolate
+        <button data-view="solo" aria-pressed="false" title="배경 숨기기 (I)">
+          <i data-icon="cube"></i>이펙트만
         </button>
       </nav>
       <div class="toptools">
-        <button id="reset" aria-label="Reset camera" title="Reset camera (R)">
+        <button id="reset" aria-label="시점 초기화" title="시점 초기화 (R)">
           <i data-icon="reset"></i>
         </button>
-        <button id="hide" aria-label="Hide controls" title="Hide controls (H)">
+        <button id="hide" aria-label="조작부 숨기기" title="조작부 숨기기 (H)">
           <i data-icon="hide"></i>
         </button>
-        <button id="fullscreen" aria-label="Full screen" title="Full screen (F)">
+        <button id="fullscreen" aria-label="전체 화면" title="전체 화면 (F)">
           <i data-icon="full"></i>
         </button>
       </div>
     </header>
     <div class="caption">
       <div class="name">
-        <div class="place"><span id="serial">01</span><em></em><span id="place">Rain court</span></div>
-        <h1 id="title">Crownfall</h1>
+        <div class="place"><span id="serial">01</span><em></em><span id="place">빗속 뜰</span></div>
+        <h1 id="title">추락하는 왕관</h1>
       </div>
-      <button id="all" title="Play all five attacks in order (A)">
-        <i data-icon="reel"></i><span>Play all</span>
+      <button id="all" title="이펙트 5개 순서대로 재생 (A)">
+        <i data-icon="reel"></i><span>전체 재생</span>
       </button>
     </div>
-    <button id="restore" hidden title="Show controls (H)" aria-label="Show controls">
+    <button id="restore" hidden title="조작부 표시 (H)" aria-label="조작부 표시">
       <i data-icon="show"></i>
     </button>
     <div role="status" id="feedback"></div>
     <div id="busy">
       <div class="spinner"></div>
-      <span>Preparing scene</span>
+      <span>장면 불러오는 중</span>
     </div>
   </section>
   <footer>
-    <section class="bar" aria-label="Playback">
+    <section class="bar" aria-label="재생">
       <div class="transport">
-        <button id="prev" title="Previous attack (Left arrow)" aria-label="Previous attack">
+        <button id="prev" title="이전 이펙트 (왼쪽 방향키)" aria-label="이전 이펙트">
           <i data-icon="prev"></i>
         </button>
-        <button id="play" title="Play (Space)" aria-label="Play"><i data-icon="play"></i></button>
-        <button id="next" title="Next attack (Right arrow)" aria-label="Next attack">
+        <button id="play" title="재생 (스페이스)" aria-label="재생"><i data-icon="play"></i></button>
+        <button id="next" title="다음 이펙트 (오른쪽 방향키)" aria-label="다음 이펙트">
           <i data-icon="next"></i>
         </button>
       </div>
       <div class="time"><time id="position">0.00</time><span>/</span><time id="length">5.00</time></div>
       <div class="track">
         <div id="segments" aria-hidden="true"></div>
-        <input aria-label="Attack time" id="seek" type="range" min="0" max="5" step=".001" value="0" />
+        <input aria-label="이펙트 재생 위치" id="seek" type="range" min="0" max="5" step=".001" value="0" />
       </div>
       <div class="tools">
         <button
           id="speed"
           aria-haspopup="true"
           aria-expanded="false"
-          title="Playback speed"
-          aria-label="Playback speed"
+          title="재생 속도"
+          aria-label="재생 속도"
         >
           1×
         </button>
-        <button id="loop" title="Loop (L)" aria-pressed="false" aria-label="Loop">
+        <button id="loop" title="반복 재생 (L)" aria-pressed="false" aria-label="반복 재생">
           <i data-icon="loop"></i>
         </button>
         <span class="divider"></span>
-        <button id="sound" title="Mute (M)" aria-pressed="true" aria-label="Sound">
+        <button id="sound" title="음소거 (M)" aria-pressed="true" aria-label="소리">
           <i data-icon="sound"></i>
         </button>
-        <button id="options" title="Controls (C)" aria-label="Controls" aria-expanded="false">
+        <button id="options" title="장면 설정 (C)" aria-label="장면 설정" aria-expanded="false">
           <i data-icon="settings"></i>
         </button>
       </div>
     </section>
-    <nav id="cards" aria-label="Attacks">{{cards}}</nav>
-    <section id="rates" class="popover" hidden aria-label="Playback speed"></section>
-    <section id="panel" class="popover" hidden aria-label="Controls">
+    <nav id="cards" aria-label="이펙트 선택">{{cards}}</nav>
+    <section id="rates" class="popover" hidden aria-label="재생 속도"></section>
+    <section id="panel" class="popover" hidden aria-label="장면 설정">
       <div class="paneltop">
-        <h2>Controls</h2>
-        <button id="close" aria-label="Close controls"><i data-icon="close"></i></button>
+        <h2>장면 설정</h2>
+        <button id="close" aria-label="설정 닫기"><i data-icon="close"></i></button>
       </div>
       <div class="adjust">
-        <label for="motion">Camera movement</label><input type="checkbox" id="motion" checked />
+        <label for="motion">카메라 이동</label><input type="checkbox" id="motion" checked />
       </div>
       <div class="adjust">
-        <label for="shake">Impact shake</label
+        <label for="shake">타격 시 화면 흔들림</label
         ><input type="range" id="shake" min="0" max="1.5" step=".05" value="1" />
       </div>
       <div class="adjust">
-        <label for="bloom">Bloom</label
+        <label for="bloom">빛 번짐</label
         ><input type="range" id="bloom" min="0" max="2" step=".05" value="1" />
       </div>
       <div class="adjust">
-        <label for="exposure">Exposure</label
+        <label for="exposure">노출</label
         ><input type="range" id="exposure" min=".25" max="2" step=".05" value="1" />
       </div>
       <div class="adjust">
-        <label for="quality">Resolution</label
+        <label for="quality">해상도</label
         ><select id="quality">
-          <option value="1">Balanced</option>
-          <option value="2">High</option>
-          <option value="0">Performance</option>
+          <option value="1">균형</option>
+          <option value="2">높음</option>
+          <option value="0">성능 우선</option>
         </select>
       </div>
       <div class="adjust">
-        <label for="reflections">Reflections</label><input type="checkbox" id="reflections" checked />
+        <label for="reflections">반사 효과</label><input type="checkbox" id="reflections" checked />
       </div>
       <div class="adjust">
-        <label for="shadows">Shadows</label><input type="checkbox" id="shadows" checked />
+        <label for="shadows">그림자</label><input type="checkbox" id="shadows" checked />
       </div>
       <div class="keymap">
-        <p>Orbit · Zoom <span>Drag · Scroll</span></p>
-        <p>Recast <span>Click scene · Enter</span></p>
+        <p>시점 회전 · 확대·축소 <span>드래그 · 스크롤</span></p>
+        <p>다시 시전 <span>장면 누르기 · Enter</span></p>
         <p>
-          Step frame <span><kbd>,</kbd> <kbd>.</kbd></span>
+          한 프레임씩 이동 <span><kbd>,</kbd> <kbd>.</kbd></span>
         </p>
         <p>
-          Jump to accent <span><kbd>[</kbd> <kbd>]</kbd></span>
+          타격 지점으로 이동 <span><kbd>[</kbd> <kbd>]</kbd></span>
         </p>
         <p>
-          Choose attack <span><kbd>1</kbd> – <kbd>5</kbd></span>
+          이펙트 선택 <span><kbd>1</kbd> – <kbd>5</kbd></span>
         </p>
         <p>
-          Hide controls <span><kbd>H</kbd></span>
+          조작부 숨기기 <span><kbd>H</kbd></span>
         </p>
       </div>
-      <button id="defaults">Restore defaults</button>
+      <button id="defaults">기본값으로 되돌리기</button>
     </section>
   </footer>
 </main>

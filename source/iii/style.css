@@ -7,7 +7,7 @@
   --cards: clamp(78px, 11.4vh, 118px);
   --bar: clamp(56px, 8.65vh, 80px);
   --edge: rgba(255, 255, 255, 0.137);
-  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Afterstrike Korean', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   color-scheme: dark;
   color: var(--ink);
   background: var(--bg);
@@ -218,7 +218,7 @@ nav {
 }
 h1 {
   font:
-    400 clamp(32px, 4.7vh, 60px)/1.06 Georgia,
+    400 clamp(32px, 4.7vh, 60px)/1.17 'Afterstrike Korean', Georgia,
     'Times New Roman',
     serif;
   letter-spacing: -0.03em;
@@ -1003,4 +1003,9 @@ kbd {
   #length {
     display: none;
   }
+}
+
+#cards b, #panel, #busy, #feedback {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
