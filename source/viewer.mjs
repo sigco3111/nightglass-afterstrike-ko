@@ -2,6 +2,7 @@ import { catalog } from './fx/catalog.mjs'
 import { synth } from './fx/synth.mjs'
 import { shot } from './stage/travel.mjs'
 import { world } from './stage/world.mjs'
+import { attackLabel } from './ko.mjs'
 
 const $ = (q) => document.querySelector(q),
   $$ = (q) => Array.from(document.querySelectorAll(q))
@@ -134,8 +135,8 @@ function sound(on) {
   }
   enabled = on
   icon($('#sound i'), on ? 'sound' : 'mute')
-  $('#sound span').textContent = on ? 'Sound on' : 'Sound off'
-  $('#sound').ariaLabel = on ? 'Mute sound' : 'Enable sound'
+  $('#sound span').textContent = on ? '소리 켜짐' : '소리 꺼짐'
+  $('#sound').ariaLabel = on ? '음소거' : '소리 켜기'
   syncSound()
 }
 function unlock() {
@@ -151,7 +152,7 @@ function play(val) {
   playing = val
   prev = performance.now()
   icon($('#toggle i'), playing ? 'pause' : 'play')
-  $('#toggle').ariaLabel = playing ? 'Pause' : 'Play'
+  $('#toggle').ariaLabel = playing ? '일시정지' : '재생'
   syncSound()
 }
 function seek(t) {
@@ -169,8 +170,9 @@ function toggle() {
 function setIndex(i) {
   index = (i + catalog.length) % catalog.length
   const s = catalog[index]
-  $('#name').textContent = s.title
-  $('#element').textContent = s.type
+  const [name, type] = attackLabel(s.id)
+  $('#name').textContent = name
+  $('#element').textContent = type
   $('#number').textContent = '0' + (index + 1)
   $('#impact').replaceChildren(
     ...s.hits.map((hit) => {
@@ -194,9 +196,9 @@ function switchMode(next) {
   stage.state.point.set(0, 0, 0)
   reference.hidden = !compare()
   scene.ariaLabel = compare()
-    ? 'Free camera. Drag to orbit, click to replay.'
-    : '3D attack. Click to cast, drag to orbit, scroll to zoom.'
-  $('#tip').textContent = compare() ? 'Drag the free camera to orbit' : 'Click to cast · Drag to orbit'
+    ? '자유 시점. 드래그로 돌리고, 누르면 다시 재생합니다.'
+    : '3D 이펙트. 누르면 재생됩니다. 드래그로 시점을 돌리고, 스크롤로 확대·축소할 수 있습니다.'
+  $('#tip').textContent = compare() ? '드래그로 자유 시점 회전' : '눌러서 시전 · 드래그로 시점 회전'
   values()
   resize()
 }
@@ -212,7 +214,7 @@ function cast(i = index, pos = null) {
 }
 function repeatMode(val) {
   repeat = val
-  const label = ['Play all', 'Repeat one', 'Play once'][repeat]
+  const label = ['전체 재생', '한 이펙트 반복', '한 번 재생'][repeat]
   $('#loop').title = label + ' · L'
   $('#loop').ariaLabel = label
   $('#loop').ariaPressed = '' + (repeat !== 2)
@@ -254,8 +256,8 @@ function full() {
   else if (document.documentElement.requestFullscreen)
     document.documentElement
       .requestFullscreen()
-      .catch(() => show('Full screen is unavailable in this window.'))
-  else show('Use your browser’s full screen command.')
+      .catch(() => show('이 창에서는 전체 화면을 사용할 수 없습니다.'))
+  else show('브라우저 메뉴에서 전체 화면을 사용해 주세요.')
 }
 document.onfullscreenchange = () => icon($('#full i'), document.fullscreenElement ? 'shrink' : 'full')
 function values() {
@@ -303,8 +305,9 @@ function controls() {
   catalog.forEach((s, i) => {
     const b = document.createElement('button')
     b.className = 'pick'
-    b.ariaLabel = s.title
-    b.title = s.title + ' · ' + (i + 1)
+    const [name] = attackLabel(s.id)
+    b.ariaLabel = name + ' 재생'
+    b.title = name + ' · ' + (i + 1)
     b.innerHTML = '<img alt="" draggable="false"><span>' + (i + 1) + '</span>'
     stage.render(i, s.peak)
     b.firstChild.src = scene.toDataURL('image/jpeg', 0.9)
@@ -502,7 +505,7 @@ function start() {
     $('#boot').removeAttribute('aria-hidden')
     $('#boot').role = 'alert'
     $('#boot').textContent =
-      'Afterstrike could not start. Use a WebGL 2 browser with hardware acceleration enabled.'
+      'Afterstrike를 시작할 수 없습니다. WebGL 2를 지원하는 브라우저에서 하드웨어 가속을 켜 주세요.'
   }
 }
 start()
